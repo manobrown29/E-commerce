@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <div class="topicos">
+        <h1>Todos produtos</h1>
+        <h1>Meus produtos</h1>
+    </div>
+    <div class="topico_1">
+        <button>Novo produto</button>
+        <img src="https://cajamar.sp.gov.br/noticias/wp-content/uploads/sites/2/2021/08/site-vacinacao-26-anos.png"
+             alt="">
+    </div>
+</header>
+<main>
+    <div class="topo">
+        <h1>Meus Produtos</h1>
+    </div>
+
+    <div class="container" >
+        <div class="item" th:each="produto: ${produtos}">
+            <img th:src="${produto.url}">
+            <div class="centro">
+                <div class="info">
+                    <h1 th:text="${produto.nome}"></h1>
+                    <p  th:text="${'R$ ' + produto.valor}"></p>
+                </div>
+                <p class="descricao" th:text="${produto.descricao}"></p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
